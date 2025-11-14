@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>고양이 세상</title>
+  <!-- FontAwesome 아이콘 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      background: #fffdf9;
+    }
+
+    header {
+      background-color: #ffc9c9;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 100px;
+      ;
+      margin-right: 10px;
+    }
+
+    nav a {
+      margin: 0 10px;
+      text-decoration: none;
+      color: #333;
+      font-weight: bold;
+    }
+
+    .auth-buttons {
+      display: flex;
+      gap: 10px;
+    }
+
+    .auth-buttons button {
+      background: white;
+      border: 1px solid #ccc;
+      padding: 6px 12px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .container {
+      padding: 40px;
+    }
+
+    h2 {
+      color: #e17d00;
+      display: flex;
+      align-items: center;
+    }
+
+    h2 i {
+      margin-right: 10px;
+    }
+
+    .popular-cat {
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .slideshow {
+      width: 250px;
+      height: 330px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .slideshow img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      top: 0;
+      left: 0;
+      opacity: 0;
+      transition: opacity 1s;
+    }
+
+    .slideshow img.active {
+      opacity: 1;
+    }
+
+    .popular-info ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .popular-info li {
+      margin: 10px 0;
+      padding-left: 10px;
+      border-left: 3px solid #ffa15f;
+    }
+
+    .cards {
+      display: flex;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .card {
+      flex: 1;
+      background: #fff8ef;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card h3 {
+      margin-top: 0;
+      color: #d27000;
+    }
+
+    .gallery {
+      margin-top: 60px;
+    }
+
+    .gallery h3 {
+      color: #a85700;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    footer {
+      margin-top: 60px;
+      text-align: center;
+      color: #888;
+      font-size: 14px;
+    }
+
+    /* 링크 클릭 스타일 */
+    a:link,
+    a:visited,
+    a:hover,
+    a:active {
+      color: inherit;
+      text-decoration: none;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="image/catlogo.png" alt="로고">
+      <strong>고양이 세상</strong>
+    </div>
+    <nav>
+      <a href="cat_registration.html">고양이 등록</a>
+      <a href="info.html">기초 정보</a>
+      <a href="board.html">자유 게시판</a>
+    </nav>
+    <div class="auth-buttons">
+      <button><a href="register.html">회원가입</a></button>
+      <button><a href="login.html">로그인</a></button>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="popular-cat">
+      <div>
+        <h2><i class="fas fa-fire"></i>오늘의 인기 고양이</h2>
+        <div class="slideshow">
+          <img src="image/sit1.jpg" class="active" alt="고양이1">
+          <img src="image/sit2.jpg" alt="고양이2">
+          <img src="image/cat3.jpg" alt="고양이3">
+        </div>
+        <p>
+          <strong>이름:</strong> <span id="cat-name">꾸깃이</span><br>
+          <strong>나이:</strong> <span id="cat-age">2살</span><br>
+          <strong>품종:</strong> <span id="cat-breed">페르시안</span><br>
+          <strong>좋아요:</strong> <span id="likes">128</span> ❤️
+          <button onclick="addLike()">좋아요</button>
+        </p>
+
+      </div>
+      <div class="popular-info">
+        <h3>인기글</h3>
+        <ul>
+          <li>우리집 고양이 장난감 후기!</li>
+          <li>사료 추천해주세요</li>
+          <li>처음 키워서 어느 모래 쓰세요?</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="cards">
+      <div class="card">
+        <h3><a href="cat_registration.html"><i class="fa-solid fa-cat"> 고양이 등록</i></a></h3>
+        <p>우리 집 고양이를 등록하고 상태를 기록해보세요. 건강 상태에 맞춘 정보를 받을 수 있어요.</p>
+      </div>
+      <div class="card">
+        <h3>후기 게시판</h3>
+        <p>다른 집사들이 남긴 용품 후기들을 살펴보고, 직접 후기를 남겨보세요. 쇼핑에 도움이 됩니다!</p>
+      </div>
+      <div class="card">
+        <h3>기초 정보</h3>
+        <p>초보 집사를 위한 기초 정보, 예방접종, 먹이 선택 등 다양한 정보를 제공합니다.</p>
+      </div>
+    </section>
+
+    <section class="gallery">
+      <h3>우리 고양이 자랑 갤러리 🐾</h3>
+      <div class="gallery-grid">
+        <img src="cat1.jpg" alt="고양이1">
+        <img src="cat2.jpg" alt="고양이2">
+        <img src="cat3.jpg" alt="고양이3">
+        <img src="cat4.jpg" alt="고양이4">
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    © 2025 온 세상의 고양이 | 반려묘 콘텐츠
+  </footer>
+
+  <script>
+    const catData = [
+      {
+        src: "image/sit1.jpg",
+        name: "꾸깃이",
+        age: "2살",
+        breed: "페르시안",
+        likes: 128
+      },
+      {
+        src: "image/sit2.jpg",
+        name: "코코",
+        age: "1살",
+        breed: "러시안 블루",
+        likes: 94
+      },
+      {
+        src: "image/cat3.jpg",
+        name: "냥토리",
+        age: "3살",
+        breed: "스코티시 폴드",
+        likes: 152
+      }
+    ];
+
+    let currentSlide = 0;
+
+    const slides = document.querySelectorAll('.slideshow img');
+    const nameSpan = document.getElementById("cat-name");
+    const ageSpan = document.getElementById("cat-age");
+    const breedSpan = document.getElementById("cat-breed");
+    const likesSpan = document.getElementById("likes");
+
+    function updateSlide(index) {
+      slides.forEach((img, i) => {
+        img.classList.remove('active');
+        if (i === index) {
+          img.classList.add('active');
+        }
+      });
+
+      const cat = catData[index];
+      nameSpan.textContent = cat.name;
+      ageSpan.textContent = cat.age;
+      breedSpan.textContent = cat.breed;
+      likesSpan.textContent = cat.likes;
+    }
+
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % slides.length;
+      updateSlide(currentSlide);
+    }, 3000);
+
+    function addLike() {
+      catData[currentSlide].likes++;
+      likesSpan.textContent = catData[currentSlide].likes;
+    }
+
+    // 초기 정보 세팅
+    updateSlide(0);
+  </script>
+
+</body>
+
+</html>

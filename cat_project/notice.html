@@ -1,0 +1,104 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>공지사항</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" 
+    integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" 
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: rgba(0,0,0,0.4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      width: 400px;
+      background: #fffaf0 url(image/indexbg.png) no-repeat center;
+      background-size: cover;
+      border: 2px solid #cc6600;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 2px 2px 15px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    h1 {
+      font-size: 24px;
+      color: #cc6600;
+      margin-bottom: 10px;
+    }
+
+    ul {
+      list-style-type: none;
+      padding-left: 0;
+      max-height: 200px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    ul li {
+      margin: 10px 0;
+      padding-left: 10px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: "🐾";
+      margin-right: 8px;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: right;
+      align-items: center;
+      margin-top: 15px;
+    }
+
+    .footer label {
+      font-size: 14px;
+      color: #555;
+    }
+
+    button {
+      background-color: #cc6600;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container" id="popup">
+    <h1><i class="fa-solid fa-cat fa-bounce"></i> 공지사항</h1>
+    <ul>
+      <li>📢 7/6 서버 점검 예정 (오전 2시~3시)</li>
+      <li>🎁 7월 고양이 사진 콘테스트 진행 중!</li>
+      <li>😺 건강관리 기능이 새로 생겼어요</li>
+      <li>📌 고양이 등록은 마이페이지에서 가능해요</li>
+      <li onclick="fn_move()" style="cursor: pointer;">💬 "오늘도 냥냥하게 하루 보내세요!" ❗click</li></li> 
+  
+      <!-- 클릭하면 해당 링크로 이동하는 스크립트 함수 -->
+  <script>
+    function fn_move() {
+      window.open("https://www.naver.com", "_blank");
+      window.close();
+    }
+  </script>
+
+    </ul>
+    <div class="footer">
+      <button onclick="javascript:window.close();">닫기</button>
+    </div>
+  </div>
+</body>
+</html>

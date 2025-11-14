@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>고양이 세상 - 로그인</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "맑은 고딕", sans-serif;
+      background-color: #fffaf7;
+    }
+
+    header {
+      position: relative;
+      background-color: #ffcccb;
+      height: 120px;
+      text-align: center;
+    }
+
+    /* 로고 이미지: 왼쪽 상단 고정 */
+    .logo-image {
+      position: absolute;
+      top: 10px;
+      left: 20px;
+    }
+
+    .logo-image img {
+      width: 120px;
+      height: 120px;
+    }
+
+    /* 텍스트는 헤더 중앙에 위치 */
+    .logo-text {
+      line-height: 120px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #333;
+      display: inline-block;
+    }
+
+    .login-container {
+      max-width: 400px;
+      margin: 80px auto;
+      background-color: #fff8f0;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .login-container h2 {
+      margin-bottom: 20px;
+      color: #cc6600;
+    }
+
+    .login-container label {
+      display: block;
+      margin: 15px 0 5px;
+      text-align: left;
+      font-weight: bold;
+      color: #444;
+    }
+
+    .login-container input[type="text"],
+    .login-container input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+
+    .login-container input[type="submit"],
+    .login-container button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: #ff9966;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .login-container button {
+      background-color: #ffa07a;
+      margin-left: 10px;
+    }
+
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      padding: 20px;
+      color: #777;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <!-- 로고 이미지 (자유 위치 조정 가능) -->
+  <div class="logo-image">
+    <a href="main.html">
+    <img src="image/catlogo.png" alt="고양이 로고"></a>
+  </div>
+
+  <!-- 중앙 텍스트 -->
+  <div class="logo-text">고양이 세상</div>
+</header>
+
+<div class="login-container">
+  <h2>로그인</h2>
+  <form action="login.php" method="POST">
+    <label for="user_id">아이디</label>
+    <input type="text" name="user_id" id="user_id" required>
+
+    <label for="user_pw">비밀번호</label>
+    <input type="password" name="user_pw" id="user_pw" required>
+
+    <input type="submit" value="로그인">
+    <button type="button" onclick="location.href='register.html'">회원가입</button>
+  </form>
+</div>
+
+<footer>
+  © 2025 온 세상의 고양이 | 반려묘 커뮤니티
+</footer>
+
+</body>
+</html>

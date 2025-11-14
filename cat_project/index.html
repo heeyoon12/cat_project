@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>고양이 세상</title>
+  <style>
+    /* 기본 초기화 */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: '맑은 고딕', 'Pretendard', sans-serif;
+    }
+
+    /* ✅ 기본 배경 (데스크탑용) */
+    body {
+      background: url('image/indexbg.png') no-repeat center center fixed;
+      background-size: cover;
+    }
+
+    /* ✅ 모바일 배경 */
+    @media screen and (max-width: 767px) {
+      body {
+        background: url('image/gptcat.png') no-repeat center center fixed;
+        background-size: cover;
+      }
+    }
+
+    /* 헤더 영역 */
+    header {
+      background-color: #ffcccb;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 120px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 120px;
+      height: 120px;
+      margin-right: 20px;
+    }
+
+    /* 콘텐츠 영역 (전체 화면에서 헤더 높이만큼 뺀 높이) */
+    .intro-container {
+      height: calc(100vh - 120px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-content {
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 40px 60px;
+      border-radius: 20px;
+      text-align: center;
+      color: #fff;
+      text-shadow: 1px 1px 3px #000;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 20px;
+    }
+
+    .slogan {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .enter-btn {
+      background-color: #ffb6b6;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 30px;
+      font-size: 18px;
+      text-decoration: none;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    .enter-btn:hover {
+      background-color: #ffa1a1;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo">
+      <img src="image/catlogo.png" alt="고양이 세상">
+    </div>
+  </header>
+
+  <div class="intro-container">
+    <div class="intro-content">
+      <h1>야옹하세요</h1>
+      <p class="slogan">고양이 집사들을 위한 공간</p>
+      <a href="main.html" class="enter-btn">입장하기</a>
+    </div>
+  </div>
+</body>
+</html>

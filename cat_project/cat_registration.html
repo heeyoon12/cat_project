@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>고양이 등록</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background-color: #fff7f0;
+      margin: 0;
+      padding: 0;
+    }
+        /* 헤더 영역 */
+    header {
+      background-color: #ffcccb;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 120px;
+    }
+    /* 로고 스타일 */
+        .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      width: 120px;
+      height: 120px;
+      margin-right: 20px;
+    }
+
+    .container {
+      max-width: 700px;
+      margin: 5px auto;
+      padding: 30px;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff8a65;
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-top: 15px;
+      color: #555;
+      font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    input[type="file"] {
+      margin-top: 10px;
+    }
+
+    .radio-row {
+      display: flex;
+      gap: 20px;
+      margin-top: 0px;
+    }
+
+    .radio-row label {
+      font-weight: normal;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    .button-group {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    button {
+      background-color: #ffb74d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      margin: 0 10px;
+    }
+
+    button:hover {
+      background-color: #ffa726;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔸 상단 헤더 이미지 -->
+  <header>
+    <div class="logo">
+      <img src="image/catlogo.png" alt="고양이 세상">
+    </div>
+  </header>
+
+  <div class="container">
+    <h2>🐾 고양이 등록하기</h2>
+    <form>
+      <label for="catName">🐱 이름 *</label>
+      <input type="text" id="catName" placeholder="예: 나비" required>
+
+      <label for="birth">🎂 생일 / 입양일 *</label>
+      <input type="date" id="birth" required>
+
+      <label for="breed">🧬 품종</label>
+      <select id="breed">
+        <option value="">선택해주세요</option>
+        <option>코리안숏헤어</option>
+        <option>러시안블루</option>
+        <option>먼치킨</option>
+        <option>스코티시폴드</option>
+        <option>랙돌</option>
+        <option>브리티쉬헤어</option>
+        <option>기타</option>
+      </select>
+
+    <label for="weight">⚖️ 몸무게 (kg)</label>
+    <input type="number" id="weight" step="0.1" min="0" placeholder="예: 4.5">
+
+      <label>⚧ 성별</label>
+      <div class="radio-row">
+        <label><input type="radio" name="gender" value="male"> 남아</label>
+        <label><input type="radio" name="gender" value="female"> 여아</label>
+      </div>
+
+      <label>✂️ 중성화 여부</label>
+      <div class="radio-row">
+        <label><input type="radio" name="neutered" value="yes"> 했어요</label>
+        <label><input type="radio" name="neutered" value="no"> 안 했어요</label>
+      </div>
+
+      <label for="note">📝 고양이 성격 / 특이사항</label>
+      <textarea id="note" placeholder="예: 겁이 많고 낯선 사람을 무서워해요."></textarea>
+
+      <div class="button-group">
+        <button type="submit">등록하기</button>
+        <button type="reset">초기화</button>
+      </div>
+    </form>
+  </div>
+</body>
+</html>
